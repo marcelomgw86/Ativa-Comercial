@@ -313,7 +313,7 @@ $('fseg').onclick=e=>{const b=e.target.closest('button');if(!b)return;fs=+b.data
 function paint(){
 document.querySelectorAll('#fseg button').forEach((b,i)=>b.setAttribute('aria-pressed',i===fs));
 $('fLbl').textContent=F[fs]+' vidas';
-const ord=P.map((p,i)=>i).sort((a,b)=>P[a].v[fs]-P[b].v[fs]);
+const ord=[0,1,6,2,3,4,5]; // ordem fixa pedida: Flex, Plus, Integral, ELOS, SOS, Essencial, Pleno
 $('legend').innerHTML=ord.map(i=>`<button data-i="${i}" class="${i===hl?'hl':''}" title="Abrir no simulador"><i style="background:${COL[i]}"></i><span class="nm">${esc(P[i].n)}</span><span class="num">${brl(P[i].v[fs])}</span></button>`).join('');
 $('tAso').innerHTML=`<thead><tr><th>Item</th>${F.map((f,i)=>`<th class="r ${i===fs?'sel':''}">${f.replace(' a ','–')}</th>`).join('')}</tr></thead><tbody>`+AL.map(a=>`<tr><td>${esc(a.n)}<div class="muted" style="font-size:12px">${esc(a.comp||a.obs)}</div></td>${a.v.map((v,i)=>`<td class="r num ${i===fs?'sel':''}">${brl(v)}</td>`).join('')}</tr>`).join('')+'</tbody>';
 draw();}
